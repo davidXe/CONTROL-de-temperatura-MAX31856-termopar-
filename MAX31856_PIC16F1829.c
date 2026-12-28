@@ -127,16 +127,18 @@ void max31856_lcd_show_faults(void)
 {
    unsigned int8 status;
    status=max31856_read_reg(MAX31856_REG_SR);
-   lcd_gotoxy(1,2);
-   if(status&MAX31856_SR_CJRANGE){printf(LCD_PUTC,"CJRANGE     ");}
-   if(status&MAX31856_SR_TCRANGE){printf(LCD_PUTC,"TCRANGE     ");}
-   if(status&MAX31856_SR_CJHIGH) {printf(LCD_PUTC,"Cold-J HIGH ");}
-   if(status&MAX31856_SR_CJLOW)  {printf(LCD_PUTC,"Cold-J LOW  ");}
-   if(status&MAX31856_SR_OVUV)   {printf(LCD_PUTC,"OVER-VOLT   ");}
-   if(status&MAX31856_SR_OPEN)   {printf(LCD_PUTC,"OPEN-TC     ");}
-   if(status&MAX31856_SR_TCHIGH) {printf(LCD_PUTC,"Temp. HIGH  ");}
-   IF(status&MAX31856_SR_TCLOW)  {printf(LCD_PUTC,"Temp. LOW   ");}
    
+   lcd_gotoxy(1,2);
+   //lcd_putc('\f');
+   if(status&MAX31856_SR_CJRANGE)     {printf(LCD_PUTC,"CJRANGE     ");}
+   ELSE if(status&MAX31856_SR_TCRANGE){printf(LCD_PUTC,"TCRANGE     ");}
+   ELSE if(status&MAX31856_SR_CJHIGH) {printf(LCD_PUTC,"Cold-J HIGH ");}
+   ELSE if(status&MAX31856_SR_CJLOW)  {printf(LCD_PUTC,"Cold-J LOW  ");}
+   ELSE if(status&MAX31856_SR_OVUV)   {printf(LCD_PUTC,"OVER-VOLT   ");}
+   ELSE if(status&MAX31856_SR_OPEN)   {printf(LCD_PUTC,"OPEN-TC     ");}
+   ELSE if(status&MAX31856_SR_TCHIGH) {printf(LCD_PUTC,"Temp. HIGH  ");}
+   ELSE IF(status&MAX31856_SR_TCLOW)  {printf(LCD_PUTC,"Temp. LOW   ");}
+   ELSE                               {printf(LCD_PUTC,"RANGE OK    ");}
 }
 //PRINCIPAL////////////////////////////////////////////////////////////////////
 void main(void)
